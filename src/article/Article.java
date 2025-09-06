@@ -2,7 +2,7 @@ package article;
 
 import searchable.Searchable;
 
-public class Article implements Searchable {
+public class Article implements Searchable, engine.Searchable {
     private final String title;
 
     public Article(String title) {
@@ -12,6 +12,16 @@ public class Article implements Searchable {
     @Override
     public String getName() {
         return title;
+    }
+
+    @Override
+    public boolean matches(String keyword) {
+        return Searchable.super.matches(keyword);
+    }
+
+    @Override
+    public int getNameLength() {
+        return engine.Searchable.super.getNameLength();
     }
 
     @Override

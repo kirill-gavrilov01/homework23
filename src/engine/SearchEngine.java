@@ -1,28 +1,30 @@
 package engine;
+import product.Product;
 
-import searchable.Searchable;
-
-import java.util.*;
+import java.util.Comparator;
+import java.util.Set;
+import java.util.SortedSet;
+import java.util.TreeSet;
 
 public class SearchEngine {
-    private final Set<Searchable> items = new HashSet<>();
+    private final SortedSet<Searchable> items = new TreeSet<>(Comparator.comparingInt(Searchable::getNameLength)
+            .thenComparing(Searchable::getName));
 
     public void addItem(Searchable item) {
         items.add(item);
     }
 
-    public List<Searchable> search(String keyword) {
-        List<Searchable> results = new ArrayList<>();
+    public Set<Searchable> search(String keyword) {
+        SortedSet<Searchable> results = new TreeSet<>(items.comparator());
         for (Searchable item : items) {
             if (item.matches(keyword)) {
                 results.add(item);
             }
         }
-        results.sort(Comparator.comparingInt(this::calculateLength));
         return results;
     }
 
-    private int calculateLength(Searchable searchable) {
-        return searchable.getName().length();
+    public void addItem(Product телефон) {
     }
 }
+
