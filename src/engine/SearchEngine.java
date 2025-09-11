@@ -1,4 +1,5 @@
 package engine;
+
 import product.Product;
 
 import java.util.Comparator;
@@ -7,8 +8,10 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 
 public class SearchEngine {
-    private final SortedSet<Searchable> items = new TreeSet<>(Comparator.comparingInt(Searchable::getNameLength)
-            .thenComparing(Searchable::getName));
+    private final SortedSet<Searchable> items = new TreeSet<>(
+            Comparator.comparingInt(Searchable::getNameLength)
+                    .thenComparing(Searchable::getName)
+    );
 
     public void addItem(Searchable item) {
         items.add(item);
@@ -24,7 +27,7 @@ public class SearchEngine {
         return results;
     }
 
-    public void addItem(Product телефон) {
-    }
+
+    public void addItem(Product телефон) {}
 }
 
